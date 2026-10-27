@@ -1,0 +1,27 @@
+[package]
+name = "cardputer-idf"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.85"
+description = "Rust board library for the M5Stack Cardputer and Cardputer-Adv on ESP-IDF (std)"
+license = "MIT OR Apache-2.0"
+categories = ["embedded", "hardware-support"]
+keywords = ["cardputer", "m5stack", "esp32", "esp-idf"]
+
+[lib]
+harness = false # no built-in test runner on the device (it also stops rust-analyzer errors)
+
+[profile.release]
+opt-level = "s"
+
+[profile.dev]
+debug = true    # symbols do not increase the size on flash
+opt-level = "z"
+
+[dependencies]
+cardputer-core = { path = "../cardputer-core" }
+log = "0.4"
+esp-idf-svc = "0.53" # also gives you esp_idf_svc::hal (pins, SPI, I2S...) and esp_idf_svc::sys (raw ESP-IDF C API)
+
+[build-dependencies]
+embuild = "0.33"

@@ -1,0 +1,13 @@
+# Build output (one target/ folder per crate)
+target/
+
+# ESP-IDF build files that embuild puts next to the crate
+.embuild/
+
+# Personal learning plan, not part of the library
+/plan.md
+
+# Editors and OS
+.vscode/
+.idea/
+.DS_Store
