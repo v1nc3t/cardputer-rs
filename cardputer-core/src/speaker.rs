@@ -290,6 +290,27 @@ impl Mixer {
         )
     }
 
+    pub fn play_wav(
+        &mut self,
+        wav_data: &'static [u8],
+        repeat: u32,
+        channel: i32,
+        stop_current_sound: bool,
+    ) -> PlayResult {
+        match parse_wav(wav_data) {
+            Some((data, sample_rate, stereo)) => self.queue(
+                data,
+                sample_rate as f32,
+                stereo,
+                repeat,
+                channel,
+                stop_current_sound,
+                false,
+            ),
+            None => PlayResult::Invalid,
+        }
+    }
+
     #[allow(clippy::too_many_arguments)]
     fn queue(
         &mut self,
@@ -354,6 +375,54 @@ impl Mixer {
     }
 }
 
+fn parse_wav(wav: &'static [u8]) -> Option<(RawData, u32, bool)> {
+    if wav.len() < 12 || &wav[0..4] != b"RIFF" || &wav[8..12] != b"WAVE" {
+        return None;
+    }
+    let u16_at = |i: usize| u16::from_le_bytes([wav[i], wav[i + 1]]);
+    let u32_at = |i: usize| u32::from_le_bytes([wav[i], wav[i + 1], wav[i + 2], wav[i + 3]]);
+    let mut fmt = None;
+    let mut pos = 12;
+    while pos + 8 <= wav.len() {
+        let size = u32_at(pos + 4) as usize;
+        let body = pos + 8;
+        let end = (body + size).min(wav.len());
+        match &wav[pos..pos + 4] {
+            b"fmt " if end - body >= 16 => {
+                fmt = Some((
+                    u16_at(body),
+                    u16_at(body + 2),
+                    u32_at(body + 4),
+                    u16_at(body + 14),
+                ));
+            }
+            b"data" => {
+                let (format, channels, sample_rate, bits) = fmt?;
+                if format != 1 || !(1..=2).contains(&channels) {
+                    return None;
+                }
+                let data = &wav[body..end];
+                let raw = match bits {
+                    8 => RawData::U8(data),
+                    16 => {
+                        // SAFETY: every bit pattern is a valid i16.
+                        let (head, samples, _) = unsafe { data.align_to::<i16>() };
+                        if !head.is_empty() {
+                            return None;
+                        }
+                        RawData::I16(samples)
+                    }
+                    _ => return None,
+                };
+                return Some((raw, sample_rate, channels == 2));
+            }
+            _ => {}
+        }
+        pos = end + (size & 1);
+    }
+    None
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -394,6 +463,17 @@ mod tests {
         assert_eq!(mixer.is_playing_channel(0), 2);
         mixer.stop();
         assert!(!mixer.is_playing());
+    }
+
+    #[test]
+    fn plays_wav() {
+        static WAV: [u8; 48] = *b"RIFF\x28\0\0\0WAVEfmt \x10\0\0\0\x01\0\x01\0\x40\x1f\0\0\x40\x1f\0\0\x01\0\x08\0data\x04\0\0\0\x80\xff\x80\x00";
+        let mut mixer = Mixer::new(8000, 16);
+        assert_eq!(mixer.play_wav(&WAV, 1, 0, false), PlayResult::Queued);
+        assert_eq!(mixer.play_wav(&WAV[..20], 1, 1, false), PlayResult::Invalid);
+        let mut out = [0i16; 4];
+        mixer.fill(&mut out);
+        assert_eq!(out, [0, 32512, 0, -32768]);
     }
 
     #[test]
