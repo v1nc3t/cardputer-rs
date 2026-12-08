@@ -8,7 +8,11 @@
 #![cfg_attr(not(test), no_std)]
 
 pub mod adafruit_tca8418;
+pub mod button;
 pub mod keyboard;
+pub mod mic;
+pub mod power;
+pub mod speaker;
 
 #[cfg(test)]
 mod tests {
