@@ -1,0 +1,72 @@
+// SPDX-FileCopyrightText: 2025 M5Stack Technology CO LTD
+// SPDX-License-Identifier: MIT
+
+pub const TCA8418_REG_CFG: u8 = 0x01;
+pub const TCA8418_REG_INT_STAT: u8 = 0x02;
+pub const TCA8418_REG_KEY_LCK_EC: u8 = 0x03;
+pub const TCA8418_REG_KEY_EVENT_A: u8 = 0x04;
+pub const TCA8418_REG_KEY_EVENT_B: u8 = 0x05;
+pub const TCA8418_REG_KEY_EVENT_C: u8 = 0x06;
+pub const TCA8418_REG_KEY_EVENT_D: u8 = 0x07;
+pub const TCA8418_REG_KEY_EVENT_E: u8 = 0x08;
+pub const TCA8418_REG_KEY_EVENT_F: u8 = 0x09;
+pub const TCA8418_REG_KEY_EVENT_G: u8 = 0x0A;
+pub const TCA8418_REG_KEY_EVENT_H: u8 = 0x0B;
+pub const TCA8418_REG_KEY_EVENT_I: u8 = 0x0C;
+pub const TCA8418_REG_KEY_EVENT_J: u8 = 0x0D;
+pub const TCA8418_REG_KP_LCK_TIMER: u8 = 0x0E;
+pub const TCA8418_REG_UNLOCK_1: u8 = 0x0F;
+pub const TCA8418_REG_UNLOCK_2: u8 = 0x10;
+pub const TCA8418_REG_GPIO_INT_STAT_1: u8 = 0x11;
+pub const TCA8418_REG_GPIO_INT_STAT_2: u8 = 0x12;
+pub const TCA8418_REG_GPIO_INT_STAT_3: u8 = 0x13;
+pub const TCA8418_REG_GPIO_DAT_STAT_1: u8 = 0x14;
+pub const TCA8418_REG_GPIO_DAT_STAT_2: u8 = 0x15;
+pub const TCA8418_REG_GPIO_DAT_STAT_3: u8 = 0x16;
+pub const TCA8418_REG_GPIO_DAT_OUT_1: u8 = 0x17;
+pub const TCA8418_REG_GPIO_DAT_OUT_2: u8 = 0x18;
+pub const TCA8418_REG_GPIO_DAT_OUT_3: u8 = 0x19;
+pub const TCA8418_REG_GPIO_INT_EN_1: u8 = 0x1A;
+pub const TCA8418_REG_GPIO_INT_EN_2: u8 = 0x1B;
+pub const TCA8418_REG_GPIO_INT_EN_3: u8 = 0x1C;
+pub const TCA8418_REG_KP_GPIO_1: u8 = 0x1D;
+pub const TCA8418_REG_KP_GPIO_2: u8 = 0x1E;
+pub const TCA8418_REG_KP_GPIO_3: u8 = 0x1F;
+pub const TCA8418_REG_GPI_EM_1: u8 = 0x20;
+pub const TCA8418_REG_GPI_EM_2: u8 = 0x21;
+pub const TCA8418_REG_GPI_EM_3: u8 = 0x22;
+pub const TCA8418_REG_GPIO_DIR_1: u8 = 0x23;
+pub const TCA8418_REG_GPIO_DIR_2: u8 = 0x24;
+pub const TCA8418_REG_GPIO_DIR_3: u8 = 0x25;
+pub const TCA8418_REG_GPIO_INT_LVL_1: u8 = 0x26;
+pub const TCA8418_REG_GPIO_INT_LVL_2: u8 = 0x27;
+pub const TCA8418_REG_GPIO_INT_LVL_3: u8 = 0x28;
+pub const TCA8418_REG_DEBOUNCE_DIS_1: u8 = 0x29;
+pub const TCA8418_REG_DEBOUNCE_DIS_2: u8 = 0x2A;
+pub const TCA8418_REG_DEBOUNCE_DIS_3: u8 = 0x2B;
+pub const TCA8418_REG_GPIO_PULL_1: u8 = 0x2C;
+pub const TCA8418_REG_GPIO_PULL_2: u8 = 0x2D;
+pub const TCA8418_REG_GPIO_PULL_3: u8 = 0x2E;
+
+pub const TCA8418_REG_CFG_AI: u8 = 0x80;
+pub const TCA8418_REG_CFG_GPI_E_CGF: u8 = 0x40;
+pub const TCA8418_REG_CFG_OVR_FLOW_M: u8 = 0x20;
+pub const TCA8418_REG_CFG_INT_CFG: u8 = 0x10;
+pub const TCA8418_REG_CFG_OVR_FLOW_IEN: u8 = 0x08;
+pub const TCA8418_REG_CFG_K_LCK_IEN: u8 = 0x04;
+pub const TCA8418_REG_CFG_GPI_IEN: u8 = 0x02;
+pub const TCA8418_REG_CFG_KE_IEN: u8 = 0x01;
+
+pub const TCA8418_REG_STAT_CAD_INT: u8 = 0x10;
+pub const TCA8418_REG_STAT_OVR_FLOW_INT: u8 = 0x08;
+pub const TCA8418_REG_STAT_K_LCK_INT: u8 = 0x04;
+pub const TCA8418_REG_STAT_GPI_INT: u8 = 0x02;
+pub const TCA8418_REG_STAT_K_INT: u8 = 0x01;
+
+pub const TCA8418_REG_LCK_EC_K_LCK_EN: u8 = 0x40;
+pub const TCA8418_REG_LCK_EC_LCK_2: u8 = 0x20;
+pub const TCA8418_REG_LCK_EC_LCK_1: u8 = 0x10;
+pub const TCA8418_REG_LCK_EC_KLEC_3: u8 = 0x08;
+pub const TCA8418_REG_LCK_EC_KLEC_2: u8 = 0x04;
+pub const TCA8418_REG_LCK_EC_KLEC_1: u8 = 0x02;
+pub const TCA8418_REG_LCK_EC_KLEC_0: u8 = 0x01;

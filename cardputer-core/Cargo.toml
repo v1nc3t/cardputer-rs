@@ -9,4 +9,5 @@ categories = ["embedded", "no-std", "hardware-support"]
 keywords = ["cardputer", "m5stack", "esp32", "embedded"]
 
 [dependencies]
+embedded-hal = "1"
 heapless = "0.9.1"
