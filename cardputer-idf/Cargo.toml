@@ -28,3 +28,6 @@ mipidsi = "0.10.0"
 
 [build-dependencies]
 embuild = "0.33"
+
+[dev-dependencies]
+anyhow = "1.0.105"
