@@ -7,6 +7,8 @@
 // frameworks such as esp-hal. Tests still get `std`, because the test runner needs it.
 #![cfg_attr(not(test), no_std)]
 
+pub mod keyboard;
+
 #[cfg(test)]
 mod tests {
     #[test]
