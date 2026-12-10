@@ -22,6 +22,12 @@ opt-level = "z"
 cardputer-core = { path = "../cardputer-core" }
 log = "0.4"
 esp-idf-svc = "0.53" # also gives you esp_idf_svc::hal (pins, SPI, I2S...) and esp_idf_svc::sys (raw ESP-IDF C API)
+embedded-hal = "1"
+embedded-graphics = "0.8.2"
+mipidsi = "0.10.0"
 
 [build-dependencies]
 embuild = "0.33"
+
+[dev-dependencies]
+anyhow = "1.0.105"
