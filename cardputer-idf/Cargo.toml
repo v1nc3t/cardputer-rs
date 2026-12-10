@@ -4,7 +4,7 @@ version = "0.1.0"
 edition = "2024"
 rust-version = "1.85"
 description = "Rust board library for the M5Stack Cardputer and Cardputer-Adv on ESP-IDF (std)"
-license = "MIT OR Apache-2.0"
+license = "MIT"
 categories = ["embedded", "hardware-support"]
 keywords = ["cardputer", "m5stack", "esp32", "esp-idf"]
 

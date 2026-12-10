@@ -95,6 +95,6 @@ If flashing fails, put the Cardputer in download mode: hold the G0 button while 
 
 ## License
 
-Licensed under either of [Apache License, Version 2.0](LICENSE-APACHE) or [MIT license](LICENSE-MIT), at your option.
+Licensed under the [MIT License](LICENSE).
 
 Parts of this library are ported from M5Stack's [M5Cardputer](https://github.com/m5stack/M5Cardputer), [M5Unified](https://github.com/m5stack/M5Unified) and [M5GFX](https://github.com/m5stack/M5GFX) (MIT License, Copyright (c) M5Stack).

@@ -4,7 +4,7 @@ version = "0.1.0"
 edition = "2024"
 rust-version = "1.85"
 description = "Hardware-free parts of the M5Stack Cardputer library: key maps, keyboard state, battery math, chip drivers"
-license = "MIT OR Apache-2.0"
+license = "MIT"
 categories = ["embedded", "no-std", "hardware-support"]
 keywords = ["cardputer", "m5stack", "esp32", "embedded"]
 
